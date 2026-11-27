@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Dashboard | Placement Portal</title><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/admin-dashboard.css"></head>
+<body class="admin-body">
+<header class="admin-top"><a href="index.html">Placement Portal</a><span>ADMIN CONTROL PANEL</span><button data-logout>Logout</button></header>
+<main class="admin-wrap">
+ <div class="admin-heading"><div><p>PLACEMENT MANAGEMENT</p><h1>Admin Dashboard</h1><span id="adminWelcome">Manage student eligibility, applications and interviews.</span></div></div>
+ <section class="metric-grid">
+  <article><small>Registered Students</small><strong id="totalStudents">0</strong></article>
+  <article><small>Eligible Students</small><strong id="eligibleStudents">0</strong></article>
+  <article><small>Attendance Below 75%</small><strong id="lowAttendance">0</strong></article>
+  <article><small>Total Applications</small><strong id="totalApplications">0</strong></article>
+ </section>
+ <section class="admin-panel"><div class="panel-head"><div><h2>Company Eligibility Criteria</h2><p>Attendance must be at least 75%. CGPA requirement varies by company.</p></div></div>
+  <div class="criteria-grid">
+   <label>TCS minimum CGPA <input type="number" min="6.5" max="8" step=".1" value="6.5" data-company="TCS"></label>
+   <label>Infosys minimum CGPA <input type="number" min="6.5" max="8" step=".1" value="7" data-company="Infosys"></label>
+   <label>Wipro minimum CGPA <input type="number" min="6.5" max="8" step=".1" value="6.5" data-company="Wipro"></label>
+   <label>Accenture minimum CGPA <input type="number" min="6.5" max="8" step=".1" value="7" data-company="Accenture"></label>
+   <label>Deloitte minimum CGPA <input type="number" min="6.5" max="8" step=".1" value="8" data-company="Deloitte"></label>
+   <label>Capgemini minimum CGPA <input type="number" min="6.5" max="8" step=".1" value="6.5" data-company="Capgemini"></label>
+  </div><p class="small-note">Edit a company threshold between 6.5 and 8.0. These are configurable demo criteria, not verified company policies.</p>
+ </section>
+ <section class="admin-panel"><div class="panel-head"><div><h2>Student Eligibility Overview</h2><p>Review each student's CGPA and attendance against the company criteria.</p></div><input id="studentSearch" placeholder="Search student / email"></div>
+  <div class="table-scroll"><table><thead><tr><th>Student</th><th>Course</th><th>CGPA</th><th>Attendance</th><th>Attendance Rule</th><th>Company Eligibility</th></tr></thead><tbody id="studentRows"><tr><td colspan="6">Loading students...</td></tr></tbody></table></div>
+ </section>
+ <section class="admin-panel"><div class="panel-head"><div><h2>Schedule an Interview</h2><p>Only submitted applications can be selected. The student and company are taken from the application.</p></div></div>
+  <form id="interviewForm" class="schedule-grid">
+   <label class="wide">Submitted Application<select id="interviewApplication" required><option value="">Select an application</option></select></label>
+   <p id="selectedApplicationInfo" class="message wide">Select an application to view the student and company.</p>
+   <label>Interview Round<input id="interviewRound" required placeholder="Technical Round"></label>
+   <label>Date<input id="interviewDate" type="date" required></label>
+   <label>Time<input id="interviewTime" type="time" required></label>
+   <label>Mode<select id="interviewMode"><option>Online</option><option>Offline</option></select></label>
+   <label class="wide">Instructions<input id="interviewNotes" placeholder="Optional preparation instructions"></label>
+   <p id="scheduleMessage" class="message wide"></p><button type="submit">Schedule Interview</button>
+  </form>
+ </section>
+ <section class="admin-panel"><h2>Recent Applications</h2><div class="table-scroll"><table><thead><tr><th>Student</th><th>Company</th><th>Role</th><th>Applied Date & Time</th><th>Status</th></tr></thead><tbody id="applicationRows"><tr><td colspan="5">Loading applications...</td></tr></tbody></table></div></section>
+</main>
+<script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/admin-dashboard.js"></script>
+</body></html>
