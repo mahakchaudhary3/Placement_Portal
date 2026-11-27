@@ -9,6 +9,16 @@
       "attendance": 89,
       "createdAt": "2026-11-24T11:41:03.570Z",
       "id": 1
+    },
+    {
+      "name": "Mahak Chaudhary",
+      "email": "mahak@gmail.com",
+      "course": "btech",
+      "password": "Student34",
+      "cgpa": 7,
+      "attendance": 90,
+      "createdAt": "2026-11-27T09:18:11.633Z",
+      "id": 2
     }
   ],
   "jobs": [
@@ -83,6 +93,16 @@
       "minimumAttendance": 75
     }
   ],
-  "applications": [],
+  "applications": [
+    {
+      "studentId": 2,
+      "jobId": "1",
+      "company": "TCS",
+      "role": "Software Developer",
+      "status": "Applied",
+      "appliedAt": "2026-11-27T09:21:39.980Z",
+      "id": 1
+    }
+  ],
   "interviews": []
 }

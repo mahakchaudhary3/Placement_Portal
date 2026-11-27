@@ -1,5 +1,5 @@
 (() => {
-  const BASE = "http://127.0.0.1:3002";
+  const BASE = "https://placement-portal-api-ybg5.onrender.com";
   async function request(resource, options = {}) {
     const response = await fetch(`${BASE}/${resource}`, {
       ...options,
